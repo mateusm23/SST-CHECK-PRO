@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import { useToast } from "@/hooks/use-toast";
+import { compressImage, compressLogo } from "@/lib/compress-image";
 
 type ResponseType = "ok" | "nc" | "na" | null;
 
@@ -301,16 +302,13 @@ export default function InspectionPage() {
 
   const handlePhotoUpload = (itemId: string, files: FileList | null) => {
     if (!files) return;
-    Array.from(files).forEach((file) => {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const base64 = e.target?.result as string;
-        setResponses((prev) => ({
-          ...prev,
-          [itemId]: { ...prev[itemId], response: prev[itemId]?.response || null, observation: prev[itemId]?.observation || "", photos: [...(prev[itemId]?.photos || []), base64] },
-        }));
-      };
-      reader.readAsDataURL(file);
+    Array.from(files).forEach(async (file) => {
+      const base64 = await compressImage(file);
+      if (!base64) return;
+      setResponses((prev) => ({
+        ...prev,
+        [itemId]: { ...prev[itemId], response: prev[itemId]?.response || null, observation: prev[itemId]?.observation || "", photos: [...(prev[itemId]?.photos || []), base64] },
+      }));
     });
   };
 
@@ -505,9 +503,7 @@ export default function InspectionPage() {
                           onChange={(e) => {
                             const file = e.target.files?.[0];
                             if (!file) return;
-                            const reader = new FileReader();
-                            reader.onload = (ev) => setCompanyLogo(ev.target?.result as string);
-                            reader.readAsDataURL(file);
+                            compressLogo(file).then((logo) => logo && setCompanyLogo(logo));
                           }}
                         />
                       </label>

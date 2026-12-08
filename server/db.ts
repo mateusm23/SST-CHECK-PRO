@@ -13,5 +13,11 @@ if (!process.env.DATABASE_URL) {
   );
 }
 
-export const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+// Em serverless (Vercel) cada instância abre o próprio pool: manter pequeno
+// e usar a URL "pooled" do Neon (DATABASE_URL), não a direta.
+export const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  max: process.env.VERCEL ? 3 : 10,
+  idleTimeoutMillis: 10_000,
+});
 export const db = drizzle(pool, { schema });

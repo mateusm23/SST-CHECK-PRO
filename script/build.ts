@@ -59,6 +59,23 @@ async function buildAll() {
     external: externals,
     logLevel: "info",
   });
+
+  // Função serverless da Vercel (api/index.js carrega este arquivo).
+  // Dependências ficam externas: a Vercel rastreia e empacota o node_modules.
+  console.log("building vercel handler...");
+  await esbuild({
+    entryPoints: ["server/vercel.ts"],
+    platform: "node",
+    target: "node20",
+    bundle: true,
+    format: "cjs",
+    outfile: "dist/vercel-handler.cjs",
+    define: {
+      "process.env.NODE_ENV": '"production"',
+    },
+    packages: "external",
+    logLevel: "info",
+  });
 }
 
 buildAll().catch((err) => {
