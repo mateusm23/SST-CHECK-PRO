@@ -526,7 +526,7 @@ export default function LandingPage() {
               </div>
               <p className="text-sm md:text-base text-[#8B9099] mb-6 md:mb-8">3 laudos por mês</p>
               <ul className="text-left space-y-3 md:space-y-4 mb-6 md:mb-10">
-                {["3 laudos/mês", "Checklists de NRs", "Upload de fotos nas NCs", "Geração automática de PDF", "Suporte por email"].map((feature) => (
+                {["3 laudos/mês", "Checklists de NRs", "Upload de fotos nas NCs", "Geração automática de PDF", "Suporte pelo Instagram"].map((feature) => (
                   <li key={feature} className="flex gap-3 text-sm md:text-base">
                     <span className="text-[#34C759] font-bold shrink-0">✓</span>
                     <span className={feature.includes("3 laudos") ? "font-bold" : ""}>{feature}</span>
@@ -553,7 +553,7 @@ export default function LandingPage() {
               </div>
               <p className="text-sm md:text-base text-[#8B9099] mb-6 md:mb-8">30 laudos por mês</p>
               <ul className="text-left space-y-3 md:space-y-4 mb-6 md:mb-10">
-                {["30 laudos/mês", "Todos os checklists do sistema", "Upload de fotos nas NCs", "PDF profissional", "Planos de ação gerados por IA", "Exportação em Excel", "Suporte por e-mail"].map((feature) => (
+                {["30 laudos/mês", "Todos os checklists do sistema", "Upload de fotos nas NCs", "PDF profissional", "Planos de ação gerados por IA", "Exportação em Excel", "Suporte pelo Instagram"].map((feature) => (
                   <li key={feature} className="flex gap-3 text-sm md:text-base">
                     <span className="text-[#34C759] font-bold shrink-0">✓</span>
                     <span className={feature.includes("30 laudos") || feature.includes("Planos de ação") || feature.includes("Excel") ? "font-bold" : ""}>{feature}</span>
@@ -577,7 +577,7 @@ export default function LandingPage() {
               </div>
               <p className="text-sm md:text-base text-[#8B9099] mb-6 md:mb-8">Laudos ilimitados</p>
               <ul className="text-left space-y-3 md:space-y-4 mb-6 md:mb-10">
-                {["Laudos ilimitados", "Múltiplas empresas/CNPJs", "Todos os checklists do sistema", "Upload de fotos nas NCs", "PDF profissional", "Planos de ação gerados por IA", "Exportação em Excel", "Suporte por e-mail"].map((feature) => (
+                {["Laudos ilimitados", "Múltiplas empresas/CNPJs", "Todos os checklists do sistema", "Upload de fotos nas NCs", "PDF profissional", "Planos de ação gerados por IA", "Exportação em Excel", "Suporte pelo Instagram"].map((feature) => (
                   <li key={feature} className="flex gap-3 text-sm md:text-base">
                     <span className="text-[#34C759] font-bold shrink-0">✓</span>
                     <span className={feature.includes("ilimitados") || feature.includes("Múltiplas") ? "font-bold" : ""}>{feature}</span>
@@ -663,7 +663,7 @@ export default function LandingPage() {
               { q: "O sistema realmente gera relatórios de qualidade?", a: "O relatório segue a estrutura do checklist: itens conformes e não conformes, fotos, observações e plano de ação. Nos planos pagos, sai com a logo da sua empresa. Teste com os 3 laudos grátis e veja o resultado antes de assinar." },
               { q: "Posso cancelar a qualquer momento?", a: "Sim, sem burocracia! O plano é mensal e você pode cancelar quando quiser direto no painel. Não há multas, taxas ou fidelidade. Mesmo após cancelar, você mantém acesso aos seus laudos já criados." },
               { q: "Posso personalizar com a logo da minha empresa?", a: "Sim! Nos planos pagos (Profissional e Negócios) você pode adicionar o logo da sua empresa em todos os PDFs, criando uma identidade visual única para seus laudos. Isso aumenta muito o profissionalismo e credibilidade." },
-              { q: "Quanto tempo leva para aprender a usar?", a: "Pouco. Você escolhe a NR, responde o checklist e gera o PDF. Se tiver dúvida, o suporte é por e-mail." },
+              { q: "Quanto tempo leva para aprender a usar?", a: "Pouco. Você escolhe a NR, responde o checklist e gera o PDF. Se tiver dúvida, o suporte é pelo Instagram @sstcheck." },
               { q: "Funciona no computador ou só no celular?", a: "Funciona nos dois, pelo navegador. Os laudos ficam na sua conta e aparecem em qualquer aparelho em que você entrar." },
             ].map((faq, i) => (
               <div

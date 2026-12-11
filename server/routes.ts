@@ -8,7 +8,7 @@ import { generateActionPlans } from "./geminiService";
 import { getUncachableStripeClient, getStripePublishableKey } from "./stripeClient";
 import { subscriptionPlans, customTemplates, templateSections, templateItems, leads, leadInputSchema } from "@shared/schema";
 import { db } from "./db";
-import { eq, and } from "drizzle-orm";
+import { eq, and, sql } from "drizzle-orm";
 
 // Arquivo entregue por material grátis (servido de client/public/materiais).
 const MATERIAIS: Record<string, string> = {
@@ -681,6 +681,17 @@ export async function registerRoutes(
 }
 
 export async function seedDatabase() {
+  // Tabela de cadastros do hub. Só cria se faltar; nunca apaga nem altera dados.
+  await db.execute(sql`CREATE TABLE IF NOT EXISTS leads (
+    id serial PRIMARY KEY,
+    email text NOT NULL,
+    nome text,
+    origem text NOT NULL,
+    aceitou_novidades boolean NOT NULL DEFAULT false,
+    created_at timestamp DEFAULT CURRENT_TIMESTAMP
+  )`);
+  await db.execute(sql`CREATE UNIQUE INDEX IF NOT EXISTS leads_email_origem_idx ON leads (email, origem)`);
+
   const existingPlans = await storage.getSubscriptionPlans();
   // Fix free plan limit if it was previously set to 1
   const freePlan = existingPlans.find(p => p.slug === "free");

@@ -28,7 +28,7 @@ const planDetails = [
       "Fotos nas não-conformidades",
       "Geração automática de PDF",
       "Planos de ação gerados por IA",
-      "Suporte por e-mail",
+      "Suporte pelo Instagram",
     ],
   },
   {
@@ -41,7 +41,7 @@ const planDetails = [
       "Fotos nas não-conformidades",
       "Geração automática de PDF",
       "Planos de ação gerados por IA",
-      "Suporte por e-mail",
+      "Suporte pelo Instagram",
     ],
   },
 ];
