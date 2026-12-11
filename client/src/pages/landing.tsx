@@ -95,11 +95,11 @@ export default function LandingPage() {
           {/* Hero Content */}
           <div>
             <div className="inline-block bg-gradient-to-r from-[#FFD100] to-[#FFA500] text-[#1A1D23] px-4 md:px-6 py-2 md:py-3 rounded-full font-bold text-sm md:text-base mb-4 md:mb-6 shadow-lg">
-              ⚡ Aprovado por 150+ Empresas de Construção Civil
+              ⚡ Feito para profissionais de Segurança do Trabalho
             </div>
 
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-black leading-tight mb-4 md:mb-6">
-              Laudos de SST em <span className="text-[#FFD100]">10 Minutos</span>,<br className="hidden md:block"/>Não 4 Horas
+              Laudos de SST <span className="text-[#FFD100]">no Celular</span>,<br className="hidden md:block"/>PDF Pronto na Hora
             </h1>
 
             <p className="text-lg md:text-xl text-[#B8BCC4] mb-6 md:mb-8 leading-relaxed max-w-lg">
@@ -108,7 +108,7 @@ export default function LandingPage() {
 
             <div className="bg-[#34C759]/15 border-l-4 border-[#34C759] px-4 md:px-6 py-3 md:py-4 rounded-lg mb-6 md:mb-10">
               <p className="font-semibold text-[#D0F5DC]">
-                ⏱️ Economize até 90% do tempo + Aumente sua produtividade em 5x
+                📱 Checklist no celular, fotos nas não conformidades e PDF no fim da inspeção
               </p>
             </div>
 
@@ -123,20 +123,20 @@ export default function LandingPage() {
             {/* Trust Indicators */}
             <div className="mt-10 md:mt-12 pt-8 md:pt-10 border-t border-white/10">
               <p className="text-center text-xs md:text-sm font-semibold text-[#FFD100] mb-4 md:mb-6 uppercase tracking-wider">
-                Números que Impressionam
+                O que você recebe
               </p>
               <div className="grid grid-cols-3 gap-4 md:gap-12">
                 <div className="text-center">
-                  <div className="text-2xl md:text-4xl font-black text-[#FFD100]">5.000+</div>
-                  <div className="text-xs md:text-sm text-[#B8BCC4] mt-1">Laudos Gerados</div>
+                  <div className="text-2xl md:text-4xl font-black text-[#FFD100]">3</div>
+                  <div className="text-xs md:text-sm text-[#B8BCC4] mt-1">Laudos grátis por mês</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-2xl md:text-4xl font-black text-[#FFD100]">150+</div>
-                  <div className="text-xs md:text-sm text-[#B8BCC4] mt-1">Empresas</div>
+                  <div className="text-2xl md:text-4xl font-black text-[#FFD100]">6</div>
+                  <div className="text-xs md:text-sm text-[#B8BCC4] mt-1">NRs com checklist pronto</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-2xl md:text-4xl font-black text-[#FFD100]">10min</div>
-                  <div className="text-xs md:text-sm text-[#B8BCC4] mt-1">Tempo Médio</div>
+                  <div className="text-2xl md:text-4xl font-black text-[#FFD100]">PDF</div>
+                  <div className="text-xs md:text-sm text-[#B8BCC4] mt-1">Com fotos e plano de ação</div>
                 </div>
               </div>
             </div>
@@ -247,7 +247,7 @@ export default function LandingPage() {
                 Word + Excel + Formatação Manual
               </p>
               <div className="inline-block bg-[#FF6B6B]/15 border-2 border-[#FF6B6B] text-[#FFB3B3] px-4 md:px-6 py-2 md:py-3 rounded-xl font-bold text-sm md:text-base">
-                💸 R$200+ de custo por laudo (3-4h × R$50/h)
+                💸 Horas formatando documento no escritório
               </div>
             </div>
 
@@ -277,10 +277,10 @@ export default function LandingPage() {
                 </div>
               </div>
               <p className="text-[#B8BCC4] text-base md:text-lg mb-4">
-                App Móvel + Sistema
+                No navegador do celular ou do computador
               </p>
               <div className="inline-block bg-[#34C759]/15 border-2 border-[#34C759] text-[#A7F3D0] px-4 md:px-6 py-2 md:py-3 rounded-xl font-bold text-sm md:text-base">
-                💰 R$30 de custo + 6x mais laudos/dia = Mais lucro
+                💰 O PDF sai do próprio checklist
               </div>
             </div>
           </div>
@@ -293,11 +293,11 @@ export default function LandingPage() {
               <ul className="space-y-3 md:space-y-4">
                 <li className="flex gap-3 text-sm md:text-base">
                   <span className="text-[#FF6B6B] font-bold shrink-0">✗</span>
-                  <span><strong>3-4 horas por laudo</strong> - tempo que poderia estar faturando</span>
+                  <span><strong>Horas por laudo</strong> passando anotações para o computador</span>
                 </li>
                 <li className="flex gap-3 text-sm md:text-base">
                   <span className="text-[#FF6B6B] font-bold shrink-0">✗</span>
-                  <span><strong>Custo elevado:</strong> R$150-200 por laudo em tempo investido</span>
+                  <span><strong>Custo alto:</strong> tempo que poderia ir para outra inspeção</span>
                 </li>
                 <li className="flex gap-3 text-sm md:text-base">
                   <span className="text-[#FF6B6B] font-bold shrink-0">✗</span>
@@ -317,7 +317,7 @@ export default function LandingPage() {
                 </li>
                 <li className="flex gap-3 text-sm md:text-base">
                   <span className="text-[#FF6B6B] font-bold shrink-0">✗</span>
-                  <span><strong>Máximo 2 laudos por dia</strong></span>
+                  <span><strong>Poucos laudos por dia</strong></span>
                 </li>
               </ul>
             </div>
@@ -331,15 +331,15 @@ export default function LandingPage() {
               <ul className="space-y-3 md:space-y-4">
                 <li className="flex gap-3 text-sm md:text-base">
                   <span className="text-[#34C759] font-bold shrink-0">✓</span>
-                  <span><strong>10 minutos por laudo completo</strong></span>
+                  <span><strong>Laudo pronto ao terminar o checklist</strong></span>
                 </li>
                 <li className="flex gap-3 text-sm md:text-base">
                   <span className="text-[#34C759] font-bold shrink-0">✓</span>
-                  <span><strong>Custo fixo:</strong> Apenas R$29,90/mês ilimitado</span>
+                  <span><strong>Custo fixo:</strong> grátis até 3 laudos, ou R$29,90/mês ilimitado</span>
                 </li>
                 <li className="flex gap-3 text-sm md:text-base">
                   <span className="text-[#34C759] font-bold shrink-0">✓</span>
-                  <span>Checklists prontos de todas NRs</span>
+                  <span>Checklists prontos de 6 NRs e modelos próprios</span>
                 </li>
                 <li className="flex gap-3 text-sm md:text-base">
                   <span className="text-[#34C759] font-bold shrink-0">✓</span>
@@ -347,15 +347,15 @@ export default function LandingPage() {
                 </li>
                 <li className="flex gap-3 text-sm md:text-base">
                   <span className="text-[#34C759] font-bold shrink-0">✓</span>
-                  <span>Upload de fotos integrado com geolocação</span>
+                  <span>Fotos ligadas a cada não conformidade</span>
                 </li>
                 <li className="flex gap-3 text-sm md:text-base">
                   <span className="text-[#34C759] font-bold shrink-0">✓</span>
-                  <span>Todos laudos salvos na nuvem com busca</span>
+                  <span>Todos os laudos salvos na sua conta</span>
                 </li>
                 <li className="flex gap-3 text-sm md:text-base">
                   <span className="text-[#34C759] font-bold shrink-0">✓</span>
-                  <span><strong>Até 12+ laudos por dia = 6x mais receita</strong></span>
+                  <span><strong>Mais inspeções no mesmo dia de trabalho</strong></span>
                 </li>
               </ul>
             </div>
@@ -415,7 +415,7 @@ export default function LandingPage() {
               <div className="text-4xl md:text-5xl mb-4 md:mb-6">📄</div>
               <h3 className="text-lg md:text-xl font-bold mb-3 text-[#FFD100]">Recebe o PDF Pronto</h3>
               <p className="text-sm md:text-base text-[#B8BCC4] leading-relaxed">
-                Em segundos, o laudo em PDF está pronto com logo, fotos organizadas e plano de ação. Compartilhe por email ou WhatsApp direto da plataforma.
+                Ao terminar o checklist, o PDF sai com logo, fotos organizadas e plano de ação. Compartilhe pelo botão de compartilhar do celular.
               </p>
             </div>
           </div>
@@ -439,15 +439,14 @@ export default function LandingPage() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {[
-              { icon: "📋", title: "Checklists Personalizáveis", desc: "Modelos prontos de todas as NRs ou crie os seus personalizados. Adaptáveis a qualquer tipo de obra ou indústria." },
+              { icon: "📋", title: "Checklists Personalizáveis", desc: "Modelos prontos das NRs 6, 10, 12, 18, 23 e 35, ou crie os seus. Adaptáveis a qualquer tipo de obra ou indústria." },
               { icon: "📷", title: "Registro Fotográfico", desc: "Tire fotos direto do celular e vincule a cada não conformidade. Evidências visuais organizadas automaticamente no relatório." },
-              { icon: "⚙️", title: "Geração Automatizada", desc: "Sistema analisa seus dados e gera automaticamente relatórios técnicos padronizados e profissionais em segundos." },
+              { icon: "⚙️", title: "Geração Automatizada", desc: "O relatório é montado a partir das respostas do checklist, com itens conformes, não conformidades, fotos e observações." },
               { icon: "📄", title: "PDF Profissional", desc: "Laudos com logo da empresa, fotos organizadas das NCs, resumo de conformidade e espaço para assinatura." },
-              { icon: "☁️", title: "Armazenamento Nuvem", desc: "Todos os laudos salvos com segurança na nuvem. Busca rápida por obra, data, NR ou palavra-chave. Acesso de qualquer lugar." },
-              { icon: "📶", title: "Modo Offline", desc: "Faça inspeções mesmo sem internet. Os dados sincronizam automaticamente quando você conectar novamente." },
-              { icon: "✉️", title: "Envio Instantâneo", desc: "Compartilhe relatórios por email ou WhatsApp direto do canteiro. Cliente recebe o laudo ainda quente." },
-              { icon: "📊", title: "Dashboard Analytics", desc: "Métricas de conformidade, histórico de inspeções, tendências de não conformidades. Dados para decisões inteligentes." },
-              { icon: "🔐", title: "Segurança de Dados", desc: "Criptografia ponta a ponta, backups automáticos e compliance com LGPD. Seus dados e dos clientes 100% protegidos." },
+              { icon: "☁️", title: "Armazenamento Nuvem", desc: "Todos os laudos ficam salvos na sua conta. Acesse de qualquer aparelho com o seu login Google." },
+              { icon: "✉️", title: "Envio Instantâneo", desc: "Baixe o PDF ou use o botão de compartilhar do celular para mandar por WhatsApp, e-mail ou outro aplicativo." },
+              { icon: "📊", title: "Painel de Acompanhamento", desc: "Total de inspeções, nota média de conformidade e planos de ação pendentes, num só painel." },
+              { icon: "🔐", title: "Segurança de Dados", desc: "Acesso só com o seu login Google, conexão segura (HTTPS) e dados guardados em banco de dados privado." },
             ].map((feature, i) => (
               <div
                 key={i}
@@ -469,21 +468,21 @@ export default function LandingPage() {
         <div className="max-w-[1200px] mx-auto">
           <div className="text-center mb-12 md:mb-16">
             <div className="inline-block bg-[#FFD100]/15 text-[#FFD100] px-4 py-2 rounded-full text-sm font-semibold uppercase tracking-wide mb-4">
-              Casos de Uso Reais
+              Para quem é
             </div>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-black mb-4">
               QUEM USA <span className="text-[#FFD100]">SST CHECK PRO</span>
             </h2>
             <p className="text-lg md:text-xl text-[#B8BCC4] max-w-2xl mx-auto">
-              Profissionais de diferentes áreas economizando tempo todos os dias
+              Situações em que o SST Check Pro ajuda no dia a dia
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6 md:gap-8">
             {[
-              { icon: "👷", title: "Engenheiro de Obras", subtitle: "Construção Civil", text: "\"Visito 3 canteiros por semana. <strong>Antes gastava 12h/semana em laudos</strong>. Hoje gasto 30 minutos. Sobra tempo para focar na engenharia de verdade.\"" },
-              { icon: "🦺", title: "Técnico de Segurança", subtitle: "Múltiplas Obras", text: "\"Atendo 5 obras diferentes por dia. <strong>Com o app móvel faço inspeções no local</strong> e envio os laudos antes de sair. Meus clientes adoram a agilidade.\"" },
-              { icon: "💼", title: "Consultoria SST", subtitle: "15+ Clientes B2B", text: "\"Atendo 15 empresas. <strong>Todos os laudos organizados na nuvem</strong> com busca rápida. PDFs padronizados aumentaram minha credibilidade e permitiram escalar o negócio.\"" },
+              { icon: "👷", title: "Engenheiro de Obras", subtitle: "Construção Civil", text: "Visita vários canteiros por semana e precisa registrar as inspeções <strong>sem perder horas formatando relatório</strong> no escritório." },
+              { icon: "🦺", title: "Técnico de Segurança", subtitle: "Múltiplas Obras", text: "Faz a inspeção no local pelo navegador do celular, fotografa as não conformidades e <strong>gera o PDF antes de sair da obra</strong>." },
+              { icon: "💼", title: "Consultoria SST", subtitle: "Vários clientes", text: "Atende várias empresas e precisa de <strong>laudos padronizados, com a logo de cada cliente</strong>, guardados num só lugar." },
             ].map((useCase, i) => (
               <div
                 key={i}
@@ -497,54 +496,6 @@ export default function LandingPage() {
                 <h3 className="text-lg md:text-xl font-bold text-[#FFD100] mb-1 md:mb-2">{useCase.title}</h3>
                 <p className="text-xs md:text-sm text-[#8B9099] mb-4 md:mb-5">{useCase.subtitle}</p>
                 <p className="text-sm md:text-base text-[#B8BCC4] leading-relaxed" dangerouslySetInnerHTML={{ __html: useCase.text }} />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Testimonials */}
-      <section className="px-4 md:px-8 py-16 md:py-20 bg-[#1A1D23]">
-        <div className="max-w-[1200px] mx-auto">
-          <div className="text-center mb-12 md:mb-16">
-            <div className="inline-block bg-[#FFD100]/15 text-[#FFD100] px-4 py-2 rounded-full text-sm font-semibold uppercase tracking-wide mb-4">
-              Depoimentos
-            </div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-black mb-4">
-              O QUE NOSSOS <span className="text-[#FFD100]">CLIENTES DIZEM</span>
-            </h2>
-            <p className="text-lg md:text-xl text-[#B8BCC4] max-w-2xl mx-auto">
-              Resultados reais de profissionais que já transformaram seu trabalho
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6 md:gap-8">
-            {[
-              { initial: "RC", name: "Roberto Costa", role: "Engenheiro de Segurança • São Paulo", text: "Antes levava 3 horas para formatar um laudo no Word. Agora faço em 10 minutos e o resultado fica até mais profissional. Minha produtividade aumentou demais.", result: "✓ 70% menos tempo em laudos" },
-              { initial: "MF", name: "Mariana Fonseca", role: "Técnica de Segurança • Rio de Janeiro", text: "Consigo fazer muito mais inspeções por dia porque o preenchimento é muito mais rápido. O sistema gera relatórios bem completos e profissionais que impressionam os clientes.", result: "✓ 12 laudos/dia em vez de 2" },
-              { initial: "PS", name: "Pedro Santos", role: "Consultor SST Autônomo • Minas Gerais", text: "Consegui aumentar meu faturamento em 300% porque agora consigo atender muito mais clientes por mês. O SST Check Pro pagou o investimento em 2 dias de uso.", result: "✓ 300% aumento no faturamento" },
-            ].map((testimonial, i) => (
-              <div
-                key={i}
-                ref={addFadeRef}
-                className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-6 md:p-8 hover:border-[#FFD100]/30 hover:-translate-y-1 transition-all opacity-0 translate-y-8 relative"
-                style={{ transitionDelay: `${i * 100}ms` }}
-              >
-                <div className="text-5xl md:text-6xl text-[#FFD100]/20 mb-4">"</div>
-                <p className="text-sm md:text-base text-[#D0D3D9] leading-relaxed mb-6">{testimonial.text}</p>
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-gradient-to-r from-[#FFD100] to-[#FFA500] rounded-full flex items-center justify-center font-bold text-[#1A1D23] shrink-0">
-                    {testimonial.initial}
-                  </div>
-                  <div className="flex-1">
-                    <h4 className="font-semibold mb-1">{testimonial.name}</h4>
-                    <p className="text-xs text-[#8B9099] mb-2">{testimonial.role}</p>
-                    <div className="text-[#FFD100] text-sm mb-2">⭐⭐⭐⭐⭐</div>
-                    <div className="inline-block bg-[#34C759]/15 border border-[#34C759] text-[#A7F3D0] px-3 py-1 rounded-lg text-xs font-semibold">
-                      {testimonial.result}
-                    </div>
-                  </div>
-                </div>
               </div>
             ))}
           </div>
@@ -602,7 +553,7 @@ export default function LandingPage() {
               </div>
               <p className="text-sm md:text-base text-[#8B9099] mb-6 md:mb-8">30 laudos por mês</p>
               <ul className="text-left space-y-3 md:space-y-4 mb-6 md:mb-10">
-                {["30 laudos/mês", "Todos os checklists de NRs", "Upload de fotos nas NCs", "PDF profissional", "Planos de ação gerados por IA", "Exportação em Excel", "Suporte por e-mail em até 24h"].map((feature) => (
+                {["30 laudos/mês", "Todos os checklists de NRs", "Upload de fotos nas NCs", "PDF profissional", "Planos de ação gerados por IA", "Exportação em Excel", "Suporte por e-mail"].map((feature) => (
                   <li key={feature} className="flex gap-3 text-sm md:text-base">
                     <span className="text-[#34C759] font-bold shrink-0">✓</span>
                     <span className={feature.includes("30 laudos") || feature.includes("Planos de ação") || feature.includes("Excel") ? "font-bold" : ""}>{feature}</span>
@@ -665,13 +616,10 @@ export default function LandingPage() {
               { number: "NR 10", title: "Segurança em Instalações Elétricas", popular: true },
               { number: "NR 18", title: "Construção Civil - Canteiros de Obras", popular: true },
               { number: "NR 35", title: "Trabalho em Altura", popular: true },
-              { number: "NR 1", title: "Disposições Gerais e Gerenciamento de Riscos" },
               { number: "NR 6", title: "Equipamentos de Proteção Individual" },
               { number: "NR 12", title: "Máquinas e Equipamentos" },
-              { number: "NR 17", title: "Ergonomia no Trabalho" },
               { number: "NR 23", title: "Proteção Contra Incêndios" },
-              { number: "NR 33", title: "Espaços Confinados" },
-              { number: "+20", title: "Outros Modelos Disponíveis" },
+              { number: "Seu modelo", title: "Crie checklists próprios para a sua obra" },
             ].map((nr, i) => (
               <div
                 key={i}
@@ -710,13 +658,13 @@ export default function LandingPage() {
           <div className="space-y-4">
             {[
               { q: "Como funciona o plano gratuito?", a: "Você pode criar até 3 laudos completos por mês gratuitamente, sem precisar cadastrar cartão de crédito. Todos os recursos estão disponíveis: checklist de NRs, upload de fotos e geração de PDF. É perfeito para testar a plataforma antes de assinar." },
-              { q: "Meus dados e dos meus clientes estão seguros?", a: "Sim! Utilizamos criptografia ponta a ponta, backups automáticos diários e estamos em compliance total com a LGPD. Seus dados ficam armazenados em servidores seguros na AWS (Amazon Web Services), a mesma infraestrutura usada por bancos e grandes empresas." },
-              { q: "Funciona no celular?", a: "Sim! O SST Check Pro é um Progressive Web App (PWA) que funciona no navegador do celular, tablet ou computador. Acesse pelo navegador em qualquer dispositivo — sem precisar instalar nada." },
-              { q: "O sistema realmente gera relatórios de qualidade?", a: "Sim! Nossa plataforma foi desenvolvida com base em milhares de laudos técnicos reais de engenheiros e técnicos de segurança. O sistema analisa suas respostas do checklist, organiza as fotos e gera um relatório técnico completo, profissional e padronizado seguindo as melhores práticas do setor." },
+              { q: "Meus dados e dos meus clientes estão seguros?", a: "O acesso é feito só com o seu login Google, a conexão é segura (HTTPS) e os dados ficam num banco de dados privado. Cada usuário vê apenas os próprios laudos." },
+              { q: "Funciona no celular?", a: "Sim. O SST Check Pro funciona no navegador do celular, do tablet ou do computador, sem precisar instalar nada." },
+              { q: "O sistema realmente gera relatórios de qualidade?", a: "O relatório segue a estrutura do checklist: itens conformes e não conformes, fotos, observações e plano de ação. Nos planos pagos, sai com a logo da sua empresa. Teste com os 3 laudos grátis e veja o resultado antes de assinar." },
               { q: "Posso cancelar a qualquer momento?", a: "Sim, sem burocracia! O plano é mensal e você pode cancelar quando quiser direto no painel. Não há multas, taxas ou fidelidade. Mesmo após cancelar, você mantém acesso aos seus laudos já criados." },
               { q: "Posso personalizar com a logo da minha empresa?", a: "Sim! Nos planos pagos (Profissional e Negócios) você pode adicionar o logo da sua empresa em todos os PDFs, criando uma identidade visual única para seus laudos. Isso aumenta muito o profissionalismo e credibilidade." },
-              { q: "Quanto tempo leva para aprender a usar?", a: "Menos de 5 minutos! A interface é super intuitiva. Se você já faz laudos manualmente, vai entender imediatamente. Além disso, temos tutoriais em vídeo e suporte por email para qualquer dúvida." },
-              { q: "Funciona no computador ou só no celular?", a: "Funciona em ambos! Você pode acessar pelo navegador do computador (Windows, Mac, Linux) ou pelo app móvel (Android e iOS). Tudo sincroniza automaticamente entre os dispositivos." },
+              { q: "Quanto tempo leva para aprender a usar?", a: "Pouco. Você escolhe a NR, responde o checklist e gera o PDF. Se tiver dúvida, o suporte é por e-mail." },
+              { q: "Funciona no computador ou só no celular?", a: "Funciona nos dois, pelo navegador. Os laudos ficam na sua conta e aparecem em qualquer aparelho em que você entrar." },
             ].map((faq, i) => (
               <div
                 key={i}

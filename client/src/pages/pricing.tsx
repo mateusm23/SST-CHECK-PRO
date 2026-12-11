@@ -28,7 +28,7 @@ const planDetails = [
       "Fotos nas não-conformidades",
       "Geração automática de PDF",
       "Planos de ação gerados por IA",
-      "Suporte por e-mail em até 24h",
+      "Suporte por e-mail",
     ],
   },
   {
