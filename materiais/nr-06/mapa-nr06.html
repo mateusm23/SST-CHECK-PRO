@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>Mapa mental da NR-06 e 10 questões comentadas | SST Check</title>
+<style>
+  :root {
+    --amarelo: #FFD500;
+    --marinho: #0B1220;
+    --marinho-2: #18223A;
+    --texto: #1B2333;
+    --suave: #5B6478;
+    --linha: #E3E6EC;
+    --fundo: #F6F7F9;
+    --ok: #0F7A4A;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: var(--texto); font-size: 10.5pt; line-height: 1.42; }
+  .pagina { width: 210mm; height: 297mm; padding: 14mm 14mm 16mm; position: relative; overflow: hidden; page-break-after: always; background: #fff; }
+  .pagina:last-child { page-break-after: auto; }
+  .rodape { position: absolute; left: 14mm; right: 14mm; bottom: 7mm; display: flex; justify-content: space-between; font-size: 7.5pt; color: var(--suave); border-top: 1px solid var(--linha); padding-top: 2mm; }
+  .marca { font-weight: 800; color: var(--marinho); }
+  .marca b { color: #B89400; }
+
+  /* Capa */
+  .capa { background: var(--marinho); color: #fff; display: flex; flex-direction: column; }
+  .capa .faixa { height: 6mm; background: var(--amarelo); margin: -14mm -14mm 0; }
+  .capa .selo { display: inline-block; margin-top: 30mm; background: var(--amarelo); color: var(--marinho); font-weight: 800; font-size: 9pt; letter-spacing: .08em; text-transform: uppercase; padding: 2mm 4mm; border-radius: 2mm; align-self: flex-start; }
+  .capa h1 { font-size: 40pt; line-height: 1.02; letter-spacing: -0.02em; margin-top: 8mm; font-weight: 900; }
+  .capa h1 span { color: var(--amarelo); }
+  .capa .sub { font-size: 14pt; color: #C9CFDA; margin-top: 6mm; max-width: 150mm; }
+  .capa .itens { margin-top: 14mm; display: grid; gap: 4mm; }
+  .capa .item { display: flex; gap: 4mm; align-items: center; font-size: 12pt; }
+  .capa .num { width: 10mm; height: 10mm; border-radius: 50%; background: var(--amarelo); color: var(--marinho); font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .capa .fonte { margin-top: auto; font-size: 8.5pt; color: #9AA3B5; border-top: 1px solid #2A3550; padding-top: 4mm; }
+  .capa .rodape { color: #9AA3B5; border-color: #2A3550; }
+  .capa .rodape .marca { color: #fff; }
+  .capa .rodape .marca b { color: var(--amarelo); }
+
+  /* Mapa */
+  h2 { font-size: 18pt; letter-spacing: -0.02em; color: var(--marinho); font-weight: 900; }
+  h2 small { display: block; font-size: 9pt; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #B89400; margin-bottom: 1mm; }
+  .centro { margin: 6mm auto 5mm; width: 92mm; text-align: center; background: var(--marinho); color: #fff; border-radius: 4mm; padding: 4mm; position: relative; }
+  .centro strong { display: block; font-size: 17pt; color: var(--amarelo); letter-spacing: -0.01em; }
+  .centro span { font-size: 9pt; color: #C9CFDA; }
+  .ramos { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .ramo { border: 1px solid var(--linha); border-top: 2mm solid var(--amarelo); border-radius: 3mm; padding: 3.2mm 3.6mm; background: #fff; break-inside: avoid; }
+  .ramo.escuro { border-top-color: var(--marinho); }
+  .ramo h3 { font-size: 10.5pt; color: var(--marinho); margin-bottom: 1.5mm; display: flex; justify-content: space-between; gap: 2mm; }
+  .ramo h3 em { font-style: normal; font-weight: 600; font-size: 8pt; color: var(--suave); white-space: nowrap; }
+  .ramo ul { list-style: none; display: grid; gap: 1mm; }
+  .ramo li { padding-left: 3.5mm; position: relative; font-size: 9pt; }
+  .ramo li::before { content: ""; position: absolute; left: 0; top: 2.1mm; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: var(--amarelo); }
+  .ramo.escuro li::before { background: var(--marinho); }
+  .cheio { grid-column: 1 / -1; }
+  .anexo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5mm; margin-top: 1mm; }
+  .anexo div { background: var(--fundo); border-radius: 2mm; padding: 2mm 2.5mm; font-size: 8.4pt; }
+  .anexo b { color: var(--marinho); display: block; font-size: 8.8pt; }
+  .alerta { background: #FFF7CC; border: 1px solid #F0D766; border-radius: 3mm; padding: 3mm 3.6mm; }
+  .alerta h3 { color: #6B5600; }
+  .alerta li::before { background: #B89400; }
+
+  /* Questões */
+  .q { border-bottom: 1px solid var(--linha); padding: 3.2mm 0; break-inside: avoid; }
+  .q:last-child { border-bottom: 0; }
+  .q p.enunciado { font-weight: 600; color: var(--marinho); margin-bottom: 1.6mm; }
+  .q p.enunciado span { display: inline-block; min-width: 7mm; height: 6mm; line-height: 6mm; text-align: center; border-radius: 1.5mm; background: var(--amarelo); color: var(--marinho); font-weight: 900; margin-right: 2mm; font-size: 9pt; }
+  .q ol { list-style: none; display: grid; gap: .8mm; padding-left: 9mm; font-size: 9.6pt; }
+  .q ol li b { color: var(--marinho); margin-right: 1.5mm; }
+  .instrucao { font-size: 9pt; color: var(--suave); margin: 2mm 0 2mm; }
+
+  /* Gabarito */
+  .g { display: grid; grid-template-columns: 14mm 1fr; gap: 3mm; padding: 2.6mm 0; border-bottom: 1px solid var(--linha); break-inside: avoid; }
+  .g .letra { background: var(--marinho); color: var(--amarelo); border-radius: 2mm; text-align: center; font-weight: 900; font-size: 11pt; padding: 2mm 0; height: fit-content; }
+  .g .letra small { display: block; font-size: 7pt; color: #C9CFDA; font-weight: 600; }
+  .g p { font-size: 9.3pt; }
+  .g p b { color: var(--marinho); }
+  .item-nr { display: inline-block; font-size: 7.8pt; font-weight: 700; color: var(--ok); background: #E6F4EC; border-radius: 1.5mm; padding: .3mm 1.8mm; margin-left: 1mm; }
+
+  .fim { margin-top: 5mm; background: var(--marinho); color: #fff; border-radius: 4mm; padding: 5mm 6mm; }
+  .fim strong { color: var(--amarelo); font-size: 13pt; display: block; margin-bottom: 1.5mm; }
+  .fim p { font-size: 9.5pt; color: #C9CFDA; }
+  .aviso { margin-top: 4mm; font-size: 8pt; color: var(--suave); }
+</style>
+</head>
+<body>
+
+<!-- 1. Capa -->
+<section class="pagina capa">
+  <div class="faixa"></div>
+  <span class="selo">Material grátis · Concursos TST</span>
+  <h1>Mapa da <span>NR-06</span><br />+ 10 questões comentadas</h1>
+  <p class="sub">Equipamentos de Proteção Individual em uma página, com as pegadinhas que mais aparecem e o item da norma em cada resposta.</p>
+  <div class="itens">
+    <div class="item"><span class="num">1</span>Mapa mental com os 10 capítulos da NR-06</div>
+    <div class="item"><span class="num">2</span>Os 9 grupos de EPI do Anexo I</div>
+    <div class="item"><span class="num">3</span>10 questões autorais no estilo de banca</div>
+    <div class="item"><span class="num">4</span>Gabarito comentado com o item da norma</div>
+  </div>
+  <p class="fonte">Fonte: NR-06, redação dada pela Portaria MTP nº 2.175, de 28/07/2022, com alteração da Portaria MTP nº 4.219, de 20/12/2022. Texto consolidado publicado pelo Ministério do Trabalho e Emprego. O texto oficial é o publicado no Diário Oficial da União.</p>
+  <div class="rodape"><span class="marca">SST <b>Check</b> · @sstcheck</span><span>sstcheckpro.com.br</span></div>
+</section>
+
+<!-- 2. Mapa: parte 1 -->
+<section class="pagina">
+  <h2><small>Mapa mental · Parte 1</small>NR-06: quem faz o quê</h2>
+  <div class="centro"><strong>NR-06 · EPI</strong><span>Aprovação, venda, fornecimento e uso</span></div>
+  <div class="ramos">
+    <div class="ramo escuro">
+      <h3>O que é EPI <em>6.3</em></h3>
+      <ul>
+        <li>Dispositivo ou produto de <b>uso individual</b> contra riscos ocupacionais, conforme o Anexo I</li>
+        <li><b>Conjugado:</b> vários dispositivos combinados pelo fabricante contra um ou mais riscos</li>
+        <li>Item fora do Anexo I só vira EPI com avaliação do órgão nacional de SST</li>
+      </ul>
+    </div>
+    <div class="ramo escuro">
+      <h3>A quem se aplica <em>6.2</em></h3>
+      <ul>
+        <li>Organizações que <b>adquirem</b> EPI</li>
+        <li>Trabalhadores que <b>usam</b></li>
+        <li><b>Fabricantes e importadores</b> de EPI</li>
+      </ul>
+    </div>
+    <div class="ramo cheio">
+      <h3>Organização <em>6.5.1</em></h3>
+      <ul style="grid-template-columns: 1fr 1fr; column-gap: 5mm;">
+        <li>Adquirir só EPI aprovado (com CA)</li>
+        <li>Orientar e treinar o empregado</li>
+        <li>Fornecer <b>gratuitamente</b>, adequado ao risco e em perfeito estado</li>
+        <li>Registrar o fornecimento: livro, ficha ou sistema eletrônico, inclusive <b>biométrico</b></li>
+        <li>Exigir o uso</li>
+        <li>Responsabilizar-se pela <b>higienização e manutenção periódica</b></li>
+        <li>Substituir <b>imediatamente</b> se danificado ou extraviado</li>
+        <li>Comunicar irregularidade ao órgão nacional de SST</li>
+      </ul>
+    </div>
+    <div class="ramo">
+      <h3>Trabalhador <em>6.6.1</em></h3>
+      <ul>
+        <li>Usar o EPI fornecido</li>
+        <li>Usar só para a finalidade a que se destina</li>
+        <li>Responsabilizar-se pela <b>limpeza, guarda e conservação</b></li>
+        <li>Comunicar extravio, dano ou alteração</li>
+        <li>Cumprir as determinações sobre o uso</li>
+      </ul>
+    </div>
+    <div class="ramo">
+      <h3>Seleção do EPI <em>6.5.2</em></h3>
+      <ul>
+        <li>Considera atividade, riscos avaliados, Anexo I, eficácia, NRs, conforto e compatibilidade entre EPIs</li>
+        <li>Seleção <b>registrada</b>, podendo integrar o <b>PGR</b></li>
+        <li>Feita com o <b>SESMT</b>, quando houver, após ouvir usuários e <b>CIPA</b> ou nomeado</li>
+        <li>Quem usa óculos de grau: EPI de sobrepor ou adaptado, <b>sem ônus</b></li>
+      </ul>
+    </div>
+    <div class="ramo">
+      <h3>Informação e treinamento <em>6.7</em></h3>
+      <ul>
+        <li>Ao fornecer: descrição, risco coberto, limitações, uso e ajuste, manutenção e substituição, limpeza e guarda</li>
+        <li>Treinamento quando as características do EPI exigirem</li>
+        <li>Segue as regras da NR-01</li>
+      </ul>
+    </div>
+    <div class="ramo">
+      <h3>Descartável e creme <em>6.5.1.2</em></h3>
+      <ul>
+        <li>Se o registro for inviável: deixar disponível na <b>embalagem original</b>, em quantidade suficiente</li>
+        <li>Sem embalagem original: informar produto, fabricante, lote, validade e CA no local</li>
+      </ul>
+    </div>
+  </div>
+  <div class="rodape"><span class="marca">SST <b>Check</b> · @sstcheck</span><span>Mapa da NR-06 · Página 2</span></div>
+</section>
+
+<!-- 3. Mapa: parte 2 -->
+<section class="pagina">
+  <h2><small>Mapa mental · Parte 2</small>CA, fabricante e Anexo I</h2>
+  <div class="ramos" style="margin-top: 5mm;">
+    <div class="ramo escuro">
+      <h3>Certificado de Aprovação <em>6.4 e 6.9</em></h3>
+      <ul>
+        <li>EPI só é vendido ou usado <b>com CA</b></li>
+        <li>Validade do CA ligada ao prazo da <b>avaliação da conformidade</b></li>
+        <li>Marcação obrigatória: <b>nome comercial, lote e número do CA</b></li>
+        <li>Proibido ceder o CA a outro fabricante, salvo <b>matriz e filial</b></li>
+        <li>Adaptação para pessoa com deficiência <b>não invalida</b> o CA</li>
+      </ul>
+    </div>
+    <div class="ramo escuro">
+      <h3>Fabricante e importador <em>6.8</em></h3>
+      <ul>
+        <li>Vender só EPI com CA</li>
+        <li>Manual em <b>português</b></li>
+        <li>Manter a qualidade do EPI que gerou o CA</li>
+        <li>Adaptar para pessoa com deficiência, quando possível</li>
+        <li>Informar o número máximo de higienizações, quando for o caso</li>
+      </ul>
+    </div>
+    <div class="ramo cheio">
+      <h3>Órgão nacional de SST <em>6.10</em></h3>
+      <ul style="grid-template-columns: 1fr 1fr; column-gap: 5mm;">
+        <li>Estabelecer os regulamentos de aprovação</li>
+        <li>Emitir ou renovar o CA</li>
+        <li>Fiscalizar a qualidade do EPI</li>
+        <li><b>Suspender e cancelar</b> o CA</li>
+      </ul>
+    </div>
+    <div class="ramo cheio">
+      <h3>Anexo I: os 9 grupos de EPI <em>Anexo I</em></h3>
+      <div class="anexo">
+        <div><b>A · Cabeça</b>Capacete, capuz ou balaclava</div>
+        <div><b>B · Olhos e face</b>Óculos, protetor facial, máscara de solda</div>
+        <div><b>C · Auditiva</b>Circum-auricular, de inserção, semiauricular</div>
+        <div><b>D · Respiratória</b>PFF, filtros, motorizado, linha de ar, autônoma, fuga</div>
+        <div><b>E · Tronco</b>Vestimentas, colete à prova de balas</div>
+        <div><b>F · Membros superiores</b>Luvas, creme protetor, manga, braçadeira, dedeira</div>
+        <div><b>G · Membros inferiores</b>Calçado, meia, perneira, calça</div>
+        <div><b>H · Corpo inteiro</b>Macacão, vestimenta de corpo inteiro</div>
+        <div><b>I · Quedas</b>Cinturão com trava-queda ou com talabarte</div>
+      </div>
+    </div>
+    <div class="ramo">
+      <h3>Respiradores PFF <em>Anexo I, D.1</em></h3>
+      <ul>
+        <li><b>PFF1:</b> poeiras e névoas</li>
+        <li><b>PFF2:</b> poeiras, névoas e fumos</li>
+        <li><b>PFF3:</b> poeiras, névoas, fumos e radionuclídeos</li>
+      </ul>
+    </div>
+    <div class="ramo alerta">
+      <h3>Pegadinhas de prova</h3>
+      <ul>
+        <li><b>Limpeza</b> é do trabalhador. <b>Higienização e manutenção periódica</b> são da organização</li>
+        <li>Creme protetor e meia para frio <b>são EPI</b></li>
+        <li>Fornecimento é <b>gratuito</b>, sempre</li>
+        <li>Data de validade <b>não</b> está entre as 3 marcações obrigatórias do 6.9.3</li>
+      </ul>
+    </div>
+  </div>
+  <div class="rodape"><span class="marca">SST <b>Check</b> · @sstcheck</span><span>Mapa da NR-06 · Página 3</span></div>
+</section>
+
+<!-- 4. Questões 1 a 5 -->
+<section class="pagina">
+  <h2><small>Questões autorais · Parte 1</small>Teste o que você aprendeu</h2>
+  <p class="instrucao">Responda sem olhar o mapa. O gabarito comentado está na página 6.</p>
+
+  <div class="q"><p class="enunciado"><span>1</span>De acordo com a NR-06, o EPI de fabricação nacional ou importado só pode ser posto à venda ou utilizado com a indicação:</p>
+    <ol><li><b>A)</b> Do laudo técnico de insalubridade da empresa compradora.</li><li><b>B)</b> Do Certificado de Aprovação expedido pelo órgão nacional competente em SST.</li><li><b>C)</b> Da Anotação de Responsabilidade Técnica do engenheiro de segurança.</li><li><b>D)</b> Do registro do produto no Programa de Gerenciamento de Riscos.</li><li><b>E)</b> Da nota fiscal com a descrição do risco coberto.</li></ol></div>
+
+  <div class="q"><p class="enunciado"><span>2</span>Quanto ao fornecimento de EPI ao empregado, é correto afirmar que a organização deve fornecê-lo:</p>
+    <ol><li><b>A)</b> Com desconto em folha de até 50% do valor, quando houver extravio.</li><li><b>B)</b> Apenas após a conclusão do treinamento anual obrigatório.</li><li><b>C)</b> Gratuitamente, adequado ao risco e em perfeito estado de conservação e funcionamento.</li><li><b>D)</b> Somente quando o empregado solicitar por escrito.</li><li><b>E)</b> Gratuitamente, mas apenas o primeiro equipamento de cada tipo.</li></ol></div>
+
+  <div class="q"><p class="enunciado"><span>3</span>Sobre o registro do fornecimento de EPI, assinale a alternativa correta:</p>
+    <ol><li><b>A)</b> Só é válido em ficha física assinada pelo empregado.</li><li><b>B)</b> Pode ser feito em livros, fichas ou sistema eletrônico, inclusive biométrico.</li><li><b>C)</b> É dispensado para empresas com menos de 20 empregados.</li><li><b>D)</b> Deve ser feito pelo próprio trabalhador, em formulário do MTE.</li><li><b>E)</b> Só é exigido para EPI contra quedas com diferença de nível.</li></ol></div>
+
+  <div class="q"><p class="enunciado"><span>4</span>Cabe ao trabalhador, quanto ao EPI, todas as obrigações abaixo, <b>exceto</b>:</p>
+    <ol><li><b>A)</b> Usar o EPI fornecido pela organização.</li><li><b>B)</b> Utilizá-lo apenas para a finalidade a que se destina.</li><li><b>C)</b> Responsabilizar-se pela limpeza, guarda e conservação.</li><li><b>D)</b> Responsabilizar-se pela higienização e manutenção periódica.</li><li><b>E)</b> Comunicar à organização quando o EPI for extraviado ou danificado.</li></ol></div>
+
+  <div class="q"><p class="enunciado"><span>5</span>Segundo a NR-06, a seleção do EPI deve ser registrada, podendo integrar ou ser referenciada:</p>
+    <ol><li><b>A)</b> No Programa de Gerenciamento de Riscos, o PGR.</li><li><b>B)</b> No Atestado de Saúde Ocupacional, o ASO.</li><li><b>C)</b> No contrato de trabalho do empregado.</li><li><b>D)</b> Na Comunicação de Acidente de Trabalho, a CAT.</li><li><b>E)</b> No Certificado de Aprovação do fabricante.</li></ol></div>
+
+  <div class="rodape"><span class="marca">SST <b>Check</b> · @sstcheck</span><span>Questões · Página 4</span></div>
+</section>
+
+<!-- 5. Questões 6 a 10 -->
+<section class="pagina">
+  <h2><small>Questões autorais · Parte 2</small>Continue</h2>
+
+  <div class="q" style="margin-top: 3mm;"><p class="enunciado"><span>6</span>A seleção do EPI deve ser realizada pela organização com a participação do SESMT, quando houver, após ouvidos:</p>
+    <ol><li><b>A)</b> O sindicato da categoria e o auditor-fiscal do trabalho.</li><li><b>B)</b> Os empregados usuários e a CIPA ou o nomeado.</li><li><b>C)</b> O fabricante do EPI e o médico do trabalho.</li><li><b>D)</b> Apenas o técnico de segurança responsável pela obra.</li><li><b>E)</b> O órgão regional competente em matéria de SST.</li></ol></div>
+
+  <div class="q"><p class="enunciado"><span>7</span>Um empregado precisa de correção visual para trabalhar. Segundo a NR-06, a seleção do EPI deve considerar:</p>
+    <ol><li><b>A)</b> O afastamento do empregado das atividades com risco para os olhos.</li><li><b>B)</b> A compra dos óculos de grau pelo empregado, com reembolso parcial.</li><li><b>C)</b> O uso de óculos de segurança de sobrepor com as lentes corretivas, ou a adaptação do EPI, sem ônus para o empregado.</li><li><b>D)</b> A substituição do EPI por medida administrativa.</li><li><b>E)</b> O uso dos óculos de grau comuns como EPI, desde que tenham CA.</li></ol></div>
+
+  <div class="q"><p class="enunciado"><span>8</span>Todo EPI deve apresentar, em caracteres indeléveis, legíveis e visíveis, as seguintes marcações:</p>
+    <ol><li><b>A)</b> Nome comercial do fabricante ou importador, lote de fabricação e número do CA.</li><li><b>B)</b> Nome do empregado, data de entrega e número do CA.</li><li><b>C)</b> Data de validade, lote de fabricação e CNPJ do comprador.</li><li><b>D)</b> Número do CA, preço de venda e país de origem.</li><li><b>E)</b> Nome do fabricante, data de validade e código de barras.</li></ol></div>
+
+  <div class="q"><p class="enunciado"><span>9</span>O fabricante detentor do CA adapta um EPI para uso por pessoa com deficiência. Nesse caso:</p>
+    <ol><li><b>A)</b> O CA original perde a validade e um novo deve ser solicitado.</li><li><b>B)</b> O EPI adaptado só pode ser usado com autorização do auditor-fiscal.</li><li><b>C)</b> A adaptação não invalida o certificado já emitido, sendo desnecessário novo CA.</li><li><b>D)</b> A adaptação só é permitida para EPI de proteção auditiva.</li><li><b>E)</b> A organização compradora assume a responsabilidade pelo CA.</li></ol></div>
+
+  <div class="q"><p class="enunciado"><span>10</span>Pelo Anexo I da NR-06, a peça semifacial filtrante que protege as vias respiratórias contra poeiras, névoas, fumos e radionuclídeos é a:</p>
+    <ol><li><b>A)</b> PFF1.</li><li><b>B)</b> PFF2.</li><li><b>C)</b> PFF3.</li><li><b>D)</b> Peça um quarto facial com filtro químico.</li><li><b>E)</b> Máscara de solda.</li></ol></div>
+
+  <div class="rodape"><span class="marca">SST <b>Check</b> · @sstcheck</span><span>Questões · Página 5</span></div>
+</section>
+
+<!-- 6. Gabarito comentado -->
+<section class="pagina">
+  <h2><small>Gabarito comentado</small>Confira com o item da norma</h2>
+
+  <div style="margin-top: 3mm;">
+    <div class="g"><div class="letra">B<small>Q1</small></div><p>O EPI só pode ser vendido ou usado com a indicação do <b>Certificado de Aprovação</b>, expedido pelo órgão nacional competente em SST. <span class="item-nr">6.4.1</span></p></div>
+    <div class="g"><div class="letra">C<small>Q2</small></div><p>O fornecimento é <b>gratuito</b>, adequado ao risco e em perfeito estado. Não há desconto em folha nem limite ao primeiro equipamento. <span class="item-nr">6.5.1, c</span></p></div>
+    <div class="g"><div class="letra">B<small>Q3</small></div><p>O registro aceita <b>livros, fichas ou sistema eletrônico, inclusive biométrico</b>. Se for eletrônico, o sistema precisa permitir extrair relatórios. <span class="item-nr">6.5.1, d e 6.5.1.1</span></p></div>
+    <div class="g"><div class="letra">D<small>Q4</small></div><p>A pegadinha clássica: <b>higienização e manutenção periódica</b> são da organização. Ao trabalhador cabem <b>limpeza, guarda e conservação</b>. <span class="item-nr">6.5.1, f e 6.6.1, c</span></p></div>
+    <div class="g"><div class="letra">A<small>Q5</small></div><p>A seleção do EPI é registrada e pode integrar ou ser referenciada no <b>PGR</b>. Quem é dispensado do PGR mantém registro das atividades e dos EPIs. <span class="item-nr">6.5.2.1 e 6.5.2.1.1</span></p></div>
+    <div class="g"><div class="letra">B<small>Q6</small></div><p>A seleção tem participação do <b>SESMT</b>, quando houver, depois de ouvidos os <b>empregados usuários e a CIPA ou o nomeado</b>. Redação alterada pela Portaria MTP nº 4.219/2022. <span class="item-nr">6.5.2.2</span></p></div>
+    <div class="g"><div class="letra">C<small>Q7</small></div><p>Óculos de segurança <b>de sobrepor</b> com as lentes corretivas, ou adaptação do EPI, <b>sem ônus</b> para o empregado. <span class="item-nr">6.5.4</span></p></div>
+    <div class="g"><div class="letra">A<small>Q8</small></div><p>As três marcações são <b>nome comercial do fabricante ou importador, lote de fabricação e número do CA</b>. Data de validade não está nessa lista. <span class="item-nr">6.9.3</span></p></div>
+    <div class="g"><div class="letra">C<small>Q9</small></div><p>A adaptação feita pelo detentor do CA <b>não invalida</b> o certificado, e não é preciso emitir novo CA. <span class="item-nr">6.9.5</span></p></div>
+    <div class="g"><div class="letra">C<small>Q10</small></div><p><b>PFF3</b> cobre poeiras, névoas, fumos e radionuclídeos. A PFF2 para em fumos, e a PFF1 em poeiras e névoas. <span class="item-nr">Anexo I, D.1</span></p></div>
+  </div>
+
+  <div class="fim">
+    <strong>Quer mais questões como estas?</strong>
+    <p>Siga o @sstcheck no Instagram. Toda semana tem questão comentada, mapa de NR e novidades sobre editais de técnico de segurança do trabalho.</p>
+  </div>
+  <p class="aviso">Questões autorais, criadas a partir do texto da NR-06. Não reproduzem provas de bancas. Material de estudo: não substitui a leitura da norma publicada no Diário Oficial da União.</p>
+
+  <div class="rodape"><span class="marca">SST <b>Check</b> · @sstcheck</span><span>Gabarito · Página 6</span></div>
+</section>
+
+</body>
+</html>

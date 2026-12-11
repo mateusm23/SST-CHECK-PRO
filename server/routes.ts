@@ -6,9 +6,14 @@ import { z } from "zod";
 import { isAuthenticated } from "./auth";
 import { generateActionPlans } from "./geminiService";
 import { getUncachableStripeClient, getStripePublishableKey } from "./stripeClient";
-import { subscriptionPlans, customTemplates, templateSections, templateItems } from "@shared/schema";
+import { subscriptionPlans, customTemplates, templateSections, templateItems, leads, leadInputSchema } from "@shared/schema";
 import { db } from "./db";
 import { eq, and } from "drizzle-orm";
+
+// Arquivo entregue por material grátis (servido de client/public/materiais).
+const MATERIAIS: Record<string, string> = {
+  "nr-06": "/materiais/mapa-nr06.pdf",
+};
 
 // VIP emails with full unlimited access (configure via VIP_EMAILS env var, comma-separated)
 const VIP_EMAILS = (process.env.VIP_EMAILS || "")
@@ -20,7 +25,27 @@ export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  
+
+  // Cadastro para receber material grátis. Repetir o mesmo e-mail não
+  // duplica nem dá erro: devolve o link do material do mesmo jeito.
+  app.post("/api/leads", async (req, res) => {
+    const parsed = leadInputSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ message: parsed.error.errors[0].message });
+    }
+    const { email, nome, origem } = parsed.data;
+    try {
+      await db
+        .insert(leads)
+        .values({ email, nome: nome || null, origem, aceitouNovidades: true })
+        .onConflictDoNothing();
+      res.status(201).json({ download: MATERIAIS[origem] });
+    } catch (error) {
+      console.error("Erro ao salvar contato:", (error as Error).message);
+      res.status(500).json({ message: "Não foi possível salvar agora. Tente de novo." });
+    }
+  });
+
   app.get(api.subscription.current.path, isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;

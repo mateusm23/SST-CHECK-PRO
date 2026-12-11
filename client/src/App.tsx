@@ -15,6 +15,8 @@ import InspectionViewPage from "@/pages/inspection-view";
 import TemplatesPage from "@/pages/templates";
 import TemplateBuilderPage from "@/pages/template-builder";
 import SettingsPage from "@/pages/settings";
+import HubPage from "@/pages/hub";
+import PrivacidadePage from "@/pages/privacidade";
 
 // Páginas que usam o AppLayout (sidebar + nav)
 function AuthenticatedRoutes() {
@@ -27,6 +29,9 @@ function AuthenticatedRoutes() {
       <Route path="/templates/:id/edit" component={() => <AppLayout><TemplateBuilderPage /></AppLayout>} />
       <Route path="/settings" component={() => <AppLayout><SettingsPage /></AppLayout>} />
       <Route path="/pricing" component={() => <AppLayout><PricingPage /></AppLayout>} />
+      <Route path="/laudos" component={() => <AppLayout><DashboardPage /></AppLayout>} />
+      <Route path="/hub" component={HubPage} />
+      <Route path="/privacidade" component={PrivacidadePage} />
       {/* Inspeções: tela cheia sem sidebar */}
       <Route path="/inspection/:id/view" component={InspectionViewPage} />
       <Route path="/inspection/:id" component={InspectionPage} />
@@ -38,9 +43,13 @@ function AuthenticatedRoutes() {
 function UnauthenticatedRoutes() {
   return (
     <Switch>
-      <Route path="/" component={LandingPage} />
+      {/* Home do hub (concursos TST); a página do software de laudos fica em /laudos */}
+      <Route path="/" component={HubPage} />
+      <Route path="/hub" component={HubPage} />
+      <Route path="/laudos" component={LandingPage} />
+      <Route path="/privacidade" component={PrivacidadePage} />
       <Route path="/pricing" component={PricingPage} />
-      <Route component={LandingPage} />
+      <Route component={HubPage} />
     </Switch>
   );
 }

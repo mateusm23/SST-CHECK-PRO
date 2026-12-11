@@ -66,6 +66,16 @@ export async function createApp(): Promise<{ app: Express; httpServer: Server }>
   });
   app.use("/api/subscription/checkout", checkoutLimiter);
 
+  // Cadastro do material grátis: 10 envios a cada 15 minutos por IP.
+  const leadLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 10,
+    message: { message: "Muitas tentativas. Tente de novo em alguns minutos." },
+    standardHeaders: true,
+    legacyHeaders: false,
+  });
+  app.use("/api/leads", leadLimiter);
+
   app.post(
     "/api/stripe/webhook",
     express.raw({ type: "application/json" }),

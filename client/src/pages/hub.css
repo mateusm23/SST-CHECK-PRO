@@ -1,0 +1,65 @@
+/* Hub SST Check. Movimento segundo o emil-design-eng:
+   só transform/opacity, ease-out forte, entrada uma vez, nada em hover no toque. */
+.hub {
+  --amarelo: #FFD500;
+  --marinho: #0B1220;
+  --marinho-2: #131C2E;
+  --marinho-3: #1E2A42;
+  --texto-suave: #A9B2C3;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  background: var(--marinho);
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hub h1, .hub h2 { letter-spacing: -0.02em; }
+.hub .leitura { max-width: 62ch; }
+
+/* Botões: resposta ao toque */
+.hub .botao {
+  transition: transform 160ms var(--ease-out), background-color 200ms ease, border-color 200ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.hub .botao:active:not(:disabled) { transform: scale(0.97); }
+.hub .botao:disabled { cursor: not-allowed; }
+
+@media (hover: hover) and (pointer: fine) {
+  .hub .botao-primario:hover { background-color: #FFE14D; }
+  .hub .botao-secundario:hover { border-color: rgba(255, 213, 0, 0.6); }
+  .hub .cartao-link:hover { border-color: rgba(255, 213, 0, 0.45); }
+}
+.hub .cartao-link { transition: border-color 200ms ease; }
+
+/* Entrada da primeira dobra: uma vez, escalonada, curta */
+.hub .entra {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: hub-entra 420ms var(--ease-out) forwards;
+}
+.hub .entra-1 { animation-delay: 0ms; }
+.hub .entra-2 { animation-delay: 60ms; }
+.hub .entra-3 { animation-delay: 110ms; }
+.hub .entra-4 { animation-delay: 150ms; }
+.hub .entra-capa { animation-delay: 90ms; transform: translateY(12px) rotate(-2deg) scale(0.98); }
+
+@keyframes hub-entra {
+  to { opacity: 1; transform: translateY(0) rotate(var(--giro, 0deg)) scale(1); }
+}
+.hub .capa-material { --giro: -2deg; }
+
+/* Confirmação do cadastro */
+.hub .sucesso { animation: hub-aparece 260ms var(--ease-out); }
+@keyframes hub-aparece {
+  from { opacity: 0; transform: scale(0.97); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub .entra, .hub .entra-capa {
+    transform: none;
+    animation: hub-fade 200ms ease forwards;
+  }
+  .hub .capa-material { transform: rotate(-2deg); }
+  .hub .sucesso { animation: hub-fade 200ms ease; }
+  .hub .botao:active:not(:disabled) { transform: none; }
+}
+@keyframes hub-fade { from { opacity: 0; } to { opacity: 1; } }

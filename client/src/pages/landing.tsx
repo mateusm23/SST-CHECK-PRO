@@ -423,7 +423,7 @@ export default function LandingPage() {
       </section>
 
       {/* 4. Features */}
-      <section className="px-4 md:px-8 py-16 md:py-20 bg-[#1A1D23]">
+      <section id="funcionalidades" className="px-4 md:px-8 py-16 md:py-20 bg-[#1A1D23]">
         <div className="max-w-[1200px] mx-auto">
           <div className="text-center mb-12 md:mb-16">
             <div className="inline-block bg-[#FFD100]/15 text-[#FFD100] px-4 py-2 rounded-full text-sm font-semibold uppercase tracking-wide mb-4">
@@ -553,7 +553,7 @@ export default function LandingPage() {
               </div>
               <p className="text-sm md:text-base text-[#8B9099] mb-6 md:mb-8">30 laudos por mês</p>
               <ul className="text-left space-y-3 md:space-y-4 mb-6 md:mb-10">
-                {["30 laudos/mês", "Todos os checklists de NRs", "Upload de fotos nas NCs", "PDF profissional", "Planos de ação gerados por IA", "Exportação em Excel", "Suporte por e-mail"].map((feature) => (
+                {["30 laudos/mês", "Todos os checklists do sistema", "Upload de fotos nas NCs", "PDF profissional", "Planos de ação gerados por IA", "Exportação em Excel", "Suporte por e-mail"].map((feature) => (
                   <li key={feature} className="flex gap-3 text-sm md:text-base">
                     <span className="text-[#34C759] font-bold shrink-0">✓</span>
                     <span className={feature.includes("30 laudos") || feature.includes("Planos de ação") || feature.includes("Excel") ? "font-bold" : ""}>{feature}</span>
@@ -577,10 +577,10 @@ export default function LandingPage() {
               </div>
               <p className="text-sm md:text-base text-[#8B9099] mb-6 md:mb-8">Laudos ilimitados</p>
               <ul className="text-left space-y-3 md:space-y-4 mb-6 md:mb-10">
-                {["Laudos ilimitados", "Múltiplas empresas/CNPJs", "Todos os checklists de NRs", "Upload de fotos nas NCs", "PDF profissional", "Planos de ação gerados por IA", "Exportação em Excel", "Suporte via WhatsApp"].map((feature) => (
+                {["Laudos ilimitados", "Múltiplas empresas/CNPJs", "Todos os checklists do sistema", "Upload de fotos nas NCs", "PDF profissional", "Planos de ação gerados por IA", "Exportação em Excel", "Suporte por e-mail"].map((feature) => (
                   <li key={feature} className="flex gap-3 text-sm md:text-base">
                     <span className="text-[#34C759] font-bold shrink-0">✓</span>
-                    <span className={feature.includes("ilimitados") || feature.includes("Múltiplas") || feature.includes("WhatsApp") ? "font-bold" : ""}>{feature}</span>
+                    <span className={feature.includes("ilimitados") || feature.includes("Múltiplas") ? "font-bold" : ""}>{feature}</span>
                   </li>
                 ))}
               </ul>
@@ -720,26 +720,23 @@ export default function LandingPage() {
             <div>
               <h4 className="text-[#FFD100] text-lg font-bold mb-4">Produto</h4>
               <ul className="space-y-3 text-sm">
-                <li><a href="#" className="text-[#B8BCC4] hover:text-[#FFD100] transition-colors">Funcionalidades</a></li>
+                <li><a href="#funcionalidades" className="text-[#B8BCC4] hover:text-[#FFD100] transition-colors">Funcionalidades</a></li>
                 <li><a href="/pricing" className="text-[#B8BCC4] hover:text-[#FFD100] transition-colors">Planos e Preços</a></li>
-                <li><a href="#" className="text-[#B8BCC4] hover:text-[#FFD100] transition-colors">Segurança</a></li>
-                <li><a href="#" className="text-[#B8BCC4] hover:text-[#FFD100] transition-colors">API</a></li>
               </ul>
             </div>
             <div>
               <h4 className="text-[#FFD100] text-lg font-bold mb-4">Empresa</h4>
               <ul className="space-y-3 text-sm">
-                <li><a href="#" className="text-[#B8BCC4] hover:text-[#FFD100] transition-colors">Sobre</a></li>
-                <li><a href="#" className="text-[#B8BCC4] hover:text-[#FFD100] transition-colors">Blog</a></li>
-                <li><a href="#" className="text-[#B8BCC4] hover:text-[#FFD100] transition-colors">Contato</a></li>
-                <li><a href="#" className="text-[#B8BCC4] hover:text-[#FFD100] transition-colors">Privacidade</a></li>
-                <li><a href="#" className="text-[#B8BCC4] hover:text-[#FFD100] transition-colors">Termos de Uso</a></li>
+                <li><a href="/" className="text-[#B8BCC4] hover:text-[#FFD100] transition-colors">SST Check</a></li>
+                
+                <li><a href="https://www.instagram.com/sstcheck/" target="_blank" rel="noopener noreferrer" className="text-[#B8BCC4] hover:text-[#FFD100] transition-colors">Instagram</a></li>
+                <li><a href="/privacidade" className="text-[#B8BCC4] hover:text-[#FFD100] transition-colors">Privacidade</a></li>
               </ul>
             </div>
           </div>
 
           <div className="pt-8 border-t border-white/5 flex justify-between items-center">
-            <p className="text-sm text-[#8B9099]">© 2024 SST Check Pro. Todos os direitos reservados.</p>
+            <p className="text-sm text-[#8B9099]">© 2026 SST Check Pro. Todos os direitos reservados.</p>
             <button
               onClick={() => setShowAdminModal(true)}
               className="text-[#4A4E57] hover:text-[#8B9099] text-xs transition-colors"

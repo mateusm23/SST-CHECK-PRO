@@ -1,10 +1,34 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, serial, integer, boolean, timestamp, jsonb } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, serial, integer, boolean, timestamp, jsonb, uniqueIndex } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
 export * from "./models/auth";
+
+// ── Contatos do hub (material grátis) ─────────────────────────────
+// Um registro por e-mail e por material. Guarda só o necessário para
+// enviar o material e avisar de novidades, com o aceite registrado (LGPD).
+export const leads = pgTable(
+  "leads",
+  {
+    id: serial("id").primaryKey(),
+    email: text("email").notNull(),
+    nome: text("nome"),
+    origem: text("origem").notNull(),
+    aceitouNovidades: boolean("aceitou_novidades").notNull().default(false),
+    createdAt: timestamp("created_at").default(sql`CURRENT_TIMESTAMP`),
+  },
+  (t) => [uniqueIndex("leads_email_origem_idx").on(t.email, t.origem)],
+);
+
+export const leadInputSchema = z.object({
+  email: z.string().trim().toLowerCase().email("Informe um e-mail válido").max(200),
+  nome: z.string().trim().max(80).optional().or(z.literal("")),
+  origem: z.enum(["nr-06"]),
+  aceitouNovidades: z.literal(true, { errorMap: () => ({ message: "Marque o aceite para receber o material" }) }),
+});
+export type LeadInput = z.infer<typeof leadInputSchema>;
 
 export const subscriptionPlans = pgTable("subscription_plans", {
   id: serial("id").primaryKey(),
