@@ -1,0 +1,104 @@
+/* Estilo do PDF "TST em Questões" (mesma linguagem visual do mapa grátis da NR-06). */
+:root {
+  --amarelo: #FFD500;
+  --marinho: #0B1220;
+  --texto: #1B2333;
+  --suave: #5B6478;
+  --linha: #E3E6EC;
+  --fundo: #F6F7F9;
+  --ok: #0B1220;
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Segoe UI", Arial, sans-serif; color: var(--texto); font-size: 10.5pt; line-height: 1.4; }
+.pagina { width: 210mm; height: 297mm; padding: 13mm 14mm 16mm; position: relative; overflow: hidden; page-break-after: always; background: #fff; }
+.pagina:last-child { page-break-after: auto; }
+.rodape { position: absolute; left: 14mm; right: 14mm; bottom: 7mm; display: flex; justify-content: space-between; font-size: 7.5pt; color: var(--suave); border-top: 1px solid var(--linha); padding-top: 2mm; }
+.marca { font-weight: 800; color: var(--marinho); }
+.marca b { color: #B89400; }
+
+/* Capa */
+.capa { background: var(--marinho); color: #fff; display: flex; flex-direction: column; }
+.capa .faixa { height: 6mm; background: var(--amarelo); margin: -13mm -14mm 0; }
+.capa .selo { display: inline-block; margin-top: 28mm; background: var(--amarelo); color: var(--marinho); font-weight: 800; font-size: 9pt; letter-spacing: .08em; text-transform: uppercase; padding: 2mm 4mm; border-radius: 2mm; align-self: flex-start; }
+.capa h1 { font-size: 50pt; line-height: 1; letter-spacing: -0.03em; margin-top: 8mm; font-weight: 900; }
+.capa h1 span { color: var(--amarelo); }
+.capa .sub { font-size: 14pt; color: #C9CFDA; margin-top: 6mm; max-width: 160mm; }
+.capa .itens { margin-top: 14mm; display: grid; gap: 4.5mm; }
+.capa .item { display: flex; gap: 4mm; align-items: center; font-size: 12pt; }
+.capa .num { min-width: 11mm; height: 11mm; padding: 0 2mm; border-radius: 6mm; background: var(--amarelo); color: var(--marinho); font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.capa .fonte { margin-top: auto; font-size: 8pt; color: #9AA3B5; border-top: 1px solid #2A3550; padding-top: 4mm; }
+.capa .rodape { color: #9AA3B5; border-color: #2A3550; }
+.capa .rodape .marca { color: #fff; }
+.capa .rodape .marca b { color: var(--amarelo); }
+
+/* Títulos */
+h2 { font-size: 17pt; letter-spacing: -0.02em; color: var(--marinho); font-weight: 900; line-height: 1.15; }
+h2 small { display: block; font-size: 8.8pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #B89400; margin-bottom: 1mm; }
+
+/* Como usar */
+.passos { display: grid; gap: 4mm; margin-top: 7mm; }
+.passo { display: grid; grid-template-columns: 11mm 1fr; gap: 4mm; align-items: start; border: 1px solid var(--linha); border-left: 2mm solid var(--amarelo); border-radius: 3mm; padding: 4mm; }
+.passo > span { width: 10mm; height: 10mm; border-radius: 50%; background: var(--marinho); color: var(--amarelo); font-weight: 900; display: flex; align-items: center; justify-content: center; }
+.passo b { color: var(--marinho); font-size: 11pt; }
+.passo p { color: var(--suave); font-size: 9.6pt; margin-top: .8mm; }
+.sumario-titulo { margin-top: 9mm; font-size: 12pt; color: var(--marinho); }
+.sumario { margin-top: 3mm; display: grid; }
+.sumario div { display: flex; justify-content: space-between; gap: 4mm; padding: 2.6mm 0; border-bottom: 1px dashed var(--linha); font-size: 10pt; }
+.sumario b { color: var(--marinho); }
+.sumario i { font-style: normal; font-weight: 800; color: #B89400; }
+
+/* Mapa */
+.centro { margin: 4mm auto 4mm; width: 96mm; text-align: center; background: var(--marinho); color: #fff; border-radius: 4mm; padding: 3mm; }
+.centro strong { display: block; font-size: 15pt; color: var(--amarelo); letter-spacing: -0.01em; }
+.centro span { font-size: 8.8pt; color: #C9CFDA; }
+.ramos { display: grid; grid-template-columns: 1fr 1fr; gap: 3.2mm; }
+.ramo { border: 1px solid var(--linha); border-top: 1.8mm solid var(--amarelo); border-radius: 3mm; padding: 2.6mm 3.2mm; background: #fff; break-inside: avoid; }
+.ramo.escuro { border-top-color: var(--marinho); }
+.ramo h3 { font-size: 10pt; color: var(--marinho); margin-bottom: 1.2mm; display: flex; justify-content: space-between; gap: 2mm; }
+.ramo h3 em { font-style: normal; font-weight: 600; font-size: 7.6pt; color: var(--suave); white-space: nowrap; }
+.ramo ul { list-style: none; display: grid; gap: .8mm; }
+.ramo li { padding-left: 3.3mm; position: relative; font-size: 8.7pt; line-height: 1.35; }
+.ramo li::before { content: ""; position: absolute; left: 0; top: 1.9mm; width: 1.5mm; height: 1.5mm; border-radius: 50%; background: var(--amarelo); }
+.ramo.escuro li::before { background: var(--marinho); }
+.cheio { grid-column: 1 / -1; }
+.alerta { background: #FFF7CC; border: 1px solid #F0D766; border-top: 1.8mm solid #B89400; }
+.alerta h3 { color: #6B5600; }
+.alerta li::before { background: #B89400; }
+.tabela-mini { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+.tabela-mini td { padding: .8mm 1.5mm; border-bottom: 1px solid var(--linha); }
+
+/* Questões */
+.instrucao { font-size: 8.8pt; color: var(--suave); margin: 1.5mm 0 1mm; }
+.q { border-bottom: 1px solid var(--linha); padding: 2.6mm 0; break-inside: avoid; }
+.q:last-of-type { border-bottom: 0; }
+.q p.enunciado { font-weight: 600; color: var(--marinho); margin-bottom: 1.4mm; font-size: 10pt; }
+.q p.enunciado span { display: inline-block; min-width: 7mm; height: 6mm; line-height: 6mm; text-align: center; border-radius: 1.5mm; background: var(--amarelo); color: var(--marinho); font-weight: 900; margin-right: 2mm; font-size: 9pt; }
+.q ol { list-style: none; display: grid; gap: .6mm; padding-left: 9mm; font-size: 9.3pt; }
+.q ol li { display: grid; grid-template-columns: 6mm 1fr; }
+.q ol li b { color: var(--marinho); }
+
+/* Gabarito */
+.gabarito-resumo { display: flex; gap: 1.6mm; margin: 3mm 0 1.5mm; flex-wrap: wrap; }
+.gabarito-resumo span { display: inline-flex; align-items: center; gap: 1.2mm; background: var(--fundo); border: 1px solid var(--linha); border-radius: 1.5mm; padding: .6mm 2mm; font-size: 8.5pt; font-weight: 800; color: var(--marinho); }
+.gabarito-resumo span b { color: var(--suave); font-weight: 600; }
+.g { display: grid; grid-template-columns: 13mm 1fr; gap: 3mm; padding: 1.9mm 0; border-bottom: 1px solid var(--linha); break-inside: avoid; }
+.g:last-of-type { border-bottom: 0; }
+.g .letra { background: var(--marinho); color: var(--amarelo); border-radius: 2mm; text-align: center; font-weight: 900; font-size: 11pt; padding: 1.4mm 0; height: fit-content; }
+.g .letra small { display: block; font-size: 6.4pt; color: #C9CFDA; font-weight: 600; }
+.g p { font-size: 8.75pt; line-height: 1.38; }
+.g p b { color: var(--marinho); }
+.item-nr { display: inline-block; font-size: 7.4pt; font-weight: 700; color: var(--ok); background: #FFF3B0; border-radius: 1.5mm; padding: .2mm 1.6mm; white-space: nowrap; }
+
+/* Revisão de números */
+.numeros { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 4mm; }
+.bloco-num { border: 1px solid var(--linha); border-top: 1.8mm solid var(--amarelo); border-radius: 3mm; padding: 2.4mm 3mm; break-inside: avoid; }
+.bloco-num h3 { font-size: 10.5pt; color: var(--marinho); margin-bottom: 1mm; }
+.bloco-num ul { list-style: none; display: grid; gap: .5mm; }
+.bloco-num li { display: grid; grid-template-columns: 19mm 1fr; gap: 2mm; font-size: 8.3pt; line-height: 1.3; }
+.bloco-num li b { color: #8A6F00; font-weight: 800; }
+.fim { margin-top: 4mm; background: var(--marinho); color: #fff; border-radius: 4mm; padding: 4mm 5mm; }
+.fim strong { color: var(--amarelo); font-size: 11.5pt; display: block; margin-bottom: 1mm; }
+.fim p { font-size: 9pt; color: #C9CFDA; }
+.fim p b { color: #fff; }

@@ -30,6 +30,28 @@ export const leadInputSchema = z.object({
 });
 export type LeadInput = z.infer<typeof leadInputSchema>;
 
+// ── Pedidos do hub (Mercado Pago) ─────────────────────────────────
+// "referencia" é um código aleatório enviado ao Mercado Pago como
+// external_reference. Ele também serve de chave para a página de obrigado.
+// status: pendente | aprovado | recusado | ativo | cancelado | reembolsado
+export const pedidos = pgTable("pedidos", {
+  id: serial("id").primaryKey(),
+  referencia: text("referencia").notNull().unique(),
+  produto: text("produto").notNull(),
+  tipo: text("tipo").notNull(),
+  email: text("email").notNull(),
+  valorCentavos: integer("valor_centavos").notNull(),
+  status: text("status").notNull().default("pendente"),
+  mpId: text("mp_id"),
+  createdAt: timestamp("created_at").default(sql`CURRENT_TIMESTAMP`),
+  updatedAt: timestamp("updated_at").default(sql`CURRENT_TIMESTAMP`),
+});
+
+export const checkoutInputSchema = z.object({
+  email: z.string().trim().toLowerCase().email("Informe um e-mail válido").max(200),
+  aceite: z.literal(true, { errorMap: () => ({ message: "Marque o aceite para continuar" }) }),
+});
+
 export const subscriptionPlans = pgTable("subscription_plans", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),

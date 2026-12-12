@@ -75,6 +75,8 @@ export async function createApp(): Promise<{ app: Express; httpServer: Server }>
     legacyHeaders: false,
   });
   app.use("/api/leads", leadLimiter);
+  app.use("/api/checkout", rateLimit({ windowMs: 15 * 60 * 1000, max: 10, message: { message: "Muitas tentativas. Tente de novo em alguns minutos." }, standardHeaders: true, legacyHeaders: false }));
+  app.use("/api/pedidos", rateLimit({ windowMs: 60 * 1000, max: 30, standardHeaders: true, legacyHeaders: false }));
 
   app.post(
     "/api/stripe/webhook",

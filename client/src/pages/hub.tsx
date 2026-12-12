@@ -110,7 +110,7 @@ function FormularioMaterial() {
         <input
           type="checkbox"
           checked={aceite}
-          onChange={(e) => setAceite(e.target.checked)}
+          onChange={(e) => { setAceite(e.target.checked); setErro(""); }}
           className="mt-0.5 w-5 h-5 accent-[#FFD500] shrink-0"
         />
         <span>
@@ -135,14 +135,47 @@ function FormularioMaterial() {
 }
 
 function CartaoProduto({ p }: { p: Produto }) {
-  const disponivel = Boolean(p.checkoutUrl);
+  const [abrindo, setAbrindo] = useState(false);
+  const [email, setEmail] = useState("");
+  const [aceite, setAceite] = useState(false);
+  const [enviando, setEnviando] = useState(false);
+  const [erro, setErro] = useState("");
+  const rotuloCompra = p.tipo === "assinatura" ? "Assinar" : "Comprar";
+
+  const pagar = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErro("");
+    if (!aceite) {
+      setErro("Marque o aceite para continuar.");
+      return;
+    }
+    setEnviando(true);
+    try {
+      const r = await fetch(`/api/checkout/${p.id}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, aceite: true }),
+      });
+      const dados = await r.json().catch(() => ({}));
+      if (!r.ok || !dados.url) {
+        setErro(dados.message || "Não foi possível abrir o pagamento. Tente de novo.");
+        setEnviando(false);
+        return;
+      }
+      window.location.href = dados.url;
+    } catch {
+      setErro("Sem conexão. Confira a internet e tente de novo.");
+      setEnviando(false);
+    }
+  };
+
   return (
     <div className="rounded-2xl bg-[#131C2E] border border-white/10 p-6 md:p-7 flex flex-col">
       <div className="flex items-center justify-between gap-3 mb-3">
         <span className="text-xs font-bold uppercase tracking-wider text-[#FFD500]">
           {p.tipo === "assinatura" ? "Assinatura mensal" : "Material completo"}
         </span>
-        {!disponivel && <span className="text-xs font-semibold bg-white/10 text-[#C9D0DC] px-2.5 py-1 rounded-full">Em breve</span>}
+        {!p.vendaAberta && <span className="text-xs font-semibold bg-white/10 text-[#C9D0DC] px-2.5 py-1 rounded-full">Em breve</span>}
       </div>
       <h3 className="text-2xl font-extrabold mb-2">{p.nome}</h3>
       <p className="text-[#A9B2C3] mb-5">{p.descricao}</p>
@@ -152,23 +185,13 @@ function CartaoProduto({ p }: { p: Produto }) {
         ))}
       </ul>
       <div className="mt-auto">
-        {p.preco !== null && (
-          <p className="mb-4">
-            {p.precoDe !== null && <span className="text-sm text-[#7D879A] line-through mr-2">{brl(p.precoDe)}</span>}
-            <span className="text-3xl font-black" style={{ fontVariantNumeric: "tabular-nums" }}>{brl(p.preco)}</span>
-            {p.tipo === "assinatura" && <span className="text-sm text-[#A9B2C3]">/mês</span>}
-          </p>
-        )}
-        {disponivel ? (
-          <a
-            href={p.checkoutUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="botao botao-primario w-full inline-flex items-center justify-center gap-2 bg-[#FFD500] text-[#0B1220] font-bold px-6 py-3.5 rounded-xl"
-          >
-            {p.tipo === "assinatura" ? "Assinar" : "Comprar"} <ArrowRight className="w-5 h-5" />
-          </a>
-        ) : (
+        <p className="mb-4">
+          {p.precoDe !== null && <span className="text-sm text-[#7D879A] line-through mr-2">{brl(p.precoDe)}</span>}
+          <span className="text-3xl font-black" style={{ fontVariantNumeric: "tabular-nums" }}>{brl(p.preco)}</span>
+          {p.tipo === "assinatura" && <span className="text-sm text-[#A9B2C3]">/mês</span>}
+          {p.selo && <span className="block text-xs font-semibold text-[#FFD500] mt-1">{p.selo}</span>}
+        </p>
+        {!p.vendaAberta ? (
           <button
             type="button"
             onClick={() => rolarPara("material")}
@@ -176,6 +199,52 @@ function CartaoProduto({ p }: { p: Produto }) {
           >
             Me avise quando abrir
           </button>
+        ) : !abrindo ? (
+          <button
+            type="button"
+            onClick={() => setAbrindo(true)}
+            className="botao botao-primario w-full inline-flex items-center justify-center gap-2 bg-[#FFD500] text-[#0B1220] font-bold px-6 py-3.5 rounded-xl"
+          >
+            {rotuloCompra} <ArrowRight className="w-5 h-5" />
+          </button>
+        ) : (
+          <form onSubmit={pagar} noValidate>
+            <label className="block text-sm font-medium mb-1.5" htmlFor={`email-${p.id}`}>E-mail para receber o acesso</label>
+            <input
+              id={`email-${p.id}`}
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              autoFocus
+              maxLength={200}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full rounded-xl bg-[#0B1220] border border-white/15 px-4 py-3 mb-3 text-base placeholder-[#5F6B80] focus:outline-none focus:border-[#FFD500]"
+              placeholder="voce@email.com"
+            />
+            <label className="flex gap-3 items-start text-sm text-[#C9D0DC] mb-4 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={aceite}
+                onChange={(e) => { setAceite(e.target.checked); setErro(""); }}
+                className="mt-0.5 w-5 h-5 accent-[#FFD500] shrink-0"
+              />
+              <span>
+                Li e aceito a <a href="/privacidade" className="underline text-[#FFD500]">política de privacidade</a>.
+                {p.tipo === "assinatura" && " A cobrança é mensal e posso cancelar quando quiser."}
+              </span>
+            </label>
+            {erro && <p className="text-sm text-[#FF8A8A] mb-3" role="alert">{erro}</p>}
+            <button
+              type="submit"
+              disabled={enviando}
+              className="botao botao-primario w-full inline-flex items-center justify-center gap-2 bg-[#FFD500] text-[#0B1220] font-bold px-6 py-3.5 rounded-xl disabled:opacity-70"
+            >
+              {enviando ? <Loader2 className="w-5 h-5 animate-spin" /> : <Lock className="w-5 h-5" />}
+              {enviando ? "Abrindo o pagamento" : "Ir para o pagamento"}
+            </button>
+            <p className="text-xs text-[#7D879A] mt-3">Pagamento seguro pelo Mercado Pago, com Pix ou cartão.</p>
+          </form>
         )}
       </div>
     </div>
