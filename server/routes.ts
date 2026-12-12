@@ -8,6 +8,7 @@ import { generateActionPlans } from "./geminiService";
 import { getUncachableStripeClient, getStripePublishableKey } from "./stripeClient";
 import { subscriptionPlans, customTemplates, templateSections, templateItems, leads, leadInputSchema } from "@shared/schema";
 import { db } from "./db";
+import { registrarRotasMercadoPago } from "./mercadopago";
 import { eq, and, sql } from "drizzle-orm";
 
 // Arquivo entregue por material grátis (servido de client/public/materiais).
@@ -28,6 +29,8 @@ export async function registerRoutes(
 
   // Cadastro para receber material grátis. Repetir o mesmo e-mail não
   // duplica nem dá erro: devolve o link do material do mesmo jeito.
+  registrarRotasMercadoPago(app);
+
   app.post("/api/leads", async (req, res) => {
     const parsed = leadInputSchema.safeParse(req.body);
     if (!parsed.success) {
@@ -691,6 +694,19 @@ export async function seedDatabase() {
     created_at timestamp DEFAULT CURRENT_TIMESTAMP
   )`);
   await db.execute(sql`CREATE UNIQUE INDEX IF NOT EXISTS leads_email_origem_idx ON leads (email, origem)`);
+  // Tabela de pedidos do Mercado Pago. Mesma regra: só cria se faltar.
+  await db.execute(sql`CREATE TABLE IF NOT EXISTS pedidos (
+    id serial PRIMARY KEY,
+    referencia text NOT NULL UNIQUE,
+    produto text NOT NULL,
+    tipo text NOT NULL,
+    email text NOT NULL,
+    valor_centavos integer NOT NULL,
+    status text NOT NULL DEFAULT 'pendente',
+    mp_id text,
+    created_at timestamp DEFAULT CURRENT_TIMESTAMP,
+    updated_at timestamp DEFAULT CURRENT_TIMESTAMP
+  )`);
 
   const existingPlans = await storage.getSubscriptionPlans();
   // Fix free plan limit if it was previously set to 1

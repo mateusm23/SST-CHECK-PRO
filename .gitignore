@@ -8,3 +8,7 @@ vite.config.ts.*
 .env.local
 .env.*.local.vercel
 .env*.local
+
+# Conteúdo pago: fonte fica fora do GitHub (repositório público).
+# Só o PDF criptografado em produtos/ vai para o repositório.
+materiais-pagos/

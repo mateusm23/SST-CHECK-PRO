@@ -17,6 +17,7 @@ import TemplateBuilderPage from "@/pages/template-builder";
 import SettingsPage from "@/pages/settings";
 import HubPage from "@/pages/hub";
 import PrivacidadePage from "@/pages/privacidade";
+import ObrigadoPage from "@/pages/obrigado";
 
 // Páginas que usam o AppLayout (sidebar + nav)
 function AuthenticatedRoutes() {
@@ -32,6 +33,7 @@ function AuthenticatedRoutes() {
       <Route path="/laudos" component={() => <AppLayout><DashboardPage /></AppLayout>} />
       <Route path="/hub" component={HubPage} />
       <Route path="/privacidade" component={PrivacidadePage} />
+      <Route path="/obrigado" component={ObrigadoPage} />
       {/* Inspeções: tela cheia sem sidebar */}
       <Route path="/inspection/:id/view" component={InspectionViewPage} />
       <Route path="/inspection/:id" component={InspectionPage} />
@@ -48,6 +50,7 @@ function UnauthenticatedRoutes() {
       <Route path="/hub" component={HubPage} />
       <Route path="/laudos" component={LandingPage} />
       <Route path="/privacidade" component={PrivacidadePage} />
+      <Route path="/obrigado" component={ObrigadoPage} />
       <Route path="/pricing" component={PricingPage} />
       <Route component={HubPage} />
     </Switch>
