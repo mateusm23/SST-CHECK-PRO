@@ -150,6 +150,7 @@ export function registrarRotasMercadoPago(app: Express) {
           items: [{ title: produto.nome, unit_price: valor, quantity: 1 }],
           config: {
             online: { success_url: voltar, failure_url: voltar, pending_url: voltar, auto_return: "approved" },
+            payment_methods: { excluded_payment_types: [], excluded_payment_methods: [] },
           },
         });
         if (!order.checkout_url) throw new Error("order sem checkout_url");
